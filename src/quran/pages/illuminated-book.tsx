@@ -13,6 +13,7 @@ import videoAsset from "@/assets/video/illuminated-book-v2.mp4.asset.json";
 import { questionLanguage } from "@/quran/lib/language";
 import { localizeReference } from "@/quran/lib/localized-content";
 import { BetaNotice } from "@/quran/components/beta-notice";
+import addedSources from "@/quran/data/qa-sources.json";
 
 /** Splits the answer at its headings, so each part is shown as its own titled section. */
 function answerSections(markdown: string): { title: string; body: string }[] {
@@ -102,10 +103,12 @@ export default function IlluminatedBook() {
         <summary className="cursor-pointer font-semibold text-primary">{pick("مكتبة الكتاب المضيء ومصادره عبر الإنترنت", "Illuminated Book library and online sources")}</summary>
         <p className="mt-3 text-sm leading-7 text-muted-foreground">{pick("اتصل بالإنترنت للوصول إلى الكتب. الإجابة تعرض النصوص التي أمكن الوصول إليها، وليست فتوى. القرآن والتفسير الميسر والأربعون النووية مرفقة بالتطبيق.", "Connect to the internet to access the books. Answers quote the texts successfully retrieved and are not fatwas. Quran, Muyassar and Forty Nawawi are included in the app.")}</p>
         <ul className="mt-3 list-inside list-disc space-y-1 text-sm leading-7">
+          {addedSources.map(book => <li key={book.title}>{book.title} — {book.count.toLocaleString(locale)} {pick("سؤال ومقطع", "questions and passages")}</li>)}
           {REFERENCE_BOOKS.map(book => <li key={book.id}>{book.title}</li>)}
           {ONLINE_HADITH_BOOKS.map(book => <li key={book.id}>{book.title}{book.graded ? pick(" — الأحاديث الصحيحة والحسنة", " — sahih and hasan hadiths") : ""}</li>)}
           {HISTORY_BOOKS.map(book => <li key={book.id}>{book.title}</li>)}
         </ul>
+        <p className="mt-3 text-sm leading-7 text-muted-foreground">{pick("النصوص المضافة متاحة داخل التطبيق. بعض نصوص الموسوعات مقروءة آليًا وقد تحتوي أخطاء في الأسماء والأرقام؛ تُراجع في الأصل، ولا تُعد الإجابة فتوى أو تصحيحًا للنص.", "Added texts are included in the app. Some encyclopedia texts were machine-read and may contain name or number errors; consult the original. Answers are not fatwas or corrections of the source text.")}</p>
       </details>
       {showAnswer ? (
         <div className="flex-1 py-7">

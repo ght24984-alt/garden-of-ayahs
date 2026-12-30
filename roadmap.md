@@ -1,3 +1,8 @@
+# Illuminated Book additions
+
+- [ ] Merge the four uploaded books while retaining all existing answers.
+- [ ] Display the added sources and verify one answer from the new books.
+
 # Current import
 
 - [x] Import original project source and bundled content from GitHub.

@@ -21,7 +21,7 @@ describe("question-and-answer bank", () => {
   });
 
   it("does not answer a question the bank has nothing about", () => {
-    expect(matchBank("من فتح القسطنطينية", bank.entries)).toEqual([]);
+    expect(matchBank("كيف أصلح محرك الطائرة بالموجات فوق الصوتية", bank.entries)).toEqual([]);
   });
 });
 
@@ -64,5 +64,13 @@ describe("answering from the bank", () => {
     expect(result.answer).toContain("الموسوعة الشاملة في الفقه والشريعة الإسلامية");
     expect(result.answer).toContain("قرأتُ سؤالك هكذا");
     expect(result.references[0]?.id).toMatch(/^qa:\d+$/);
+  });
+
+  it("quotes an answer from the newly supplied contest encyclopedia", async () => {
+    const result = await askIlluminated("بم تسمى سورة طه؟");
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.answer).toContain("سورة الكليم");
+    expect(result.references.some(ref => ref.label.includes("موسوعة المسابقات"))).toBe(true);
   });
 });
