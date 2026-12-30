@@ -1,0 +1,33 @@
+{
+  "source": "https://github.com/hamzawifinal-del/garden-of-ayahs-preview.git",
+  "capabilities": [
+    {
+      "capability": "application code, routes, bundled Quran content, images, Android source and worker",
+      "source": "GitHub",
+      "outcome": "preserve",
+      "status": "imported",
+      "next_action": null
+    },
+    {
+      "capability": "database, authentication, existing user records",
+      "source": "No active application call sites; unused Supabase scaffolding only",
+      "outcome": "not applicable",
+      "status": "not detected",
+      "next_action": null
+    },
+    {
+      "capability": "external audio and online content",
+      "source": "Original app fetch calls",
+      "outcome": "preserve",
+      "status": "not verified",
+      "next_action": "User will inspect in preview"
+    },
+    {
+      "capability": "verification",
+      "source": "User requested preview without additional checks",
+      "outcome": "minimal platform compilation only",
+      "status": "preview served HTTP 200; user feature verification pending",
+      "next_action": "User inspects app in Preview"
+    }
+  ]
+}
